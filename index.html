@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vozia — la messagerie où personne ne parle la même langue</title>
+<style>
+  :root{--cream:#F4F1EA;--ink:#15151C;--coral:#FF6B57;--mut:#6E6B64;--line:#DED8CB;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 22px 60px}
+  header{display:flex;align-items:center;gap:12px;justify-content:space-between}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.3px}
+  .mark{width:34px;height:34px}
+  nav a{color:var(--mut);text-decoration:none;font-size:13.5px;margin-left:16px}
+  h1{font-size:clamp(34px,7vw,54px);line-height:1.02;letter-spacing:-1.6px;margin:56px 0 14px;font-weight:800}
+  h1 em{font-style:normal;color:var(--coral)}
+  .lede{font-size:clamp(16px,2.4vw,20px);color:#3A3833;max-width:560px;margin:0 0 28px}
+  .cta{display:inline-block;padding:16px 28px;border-radius:12px;background:var(--ink);color:#fff;font-size:16px;font-weight:700;text-decoration:none}
+  .cta:hover{background:#000}
+  .hint{font-size:12.5px;color:var(--mut);margin-top:12px}
+  section{margin-top:64px}
+  h2{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--coral);margin:0 0 16px;font-weight:700}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+  .num{font-size:12px;color:var(--mut);margin-bottom:6px}
+  .step h3{margin:0 0 6px;font-size:16px}
+  .step p{margin:0;font-size:14px;color:#4A4741}
+  .quote{border-left:3px solid var(--coral);padding-left:16px;font-size:18px;margin:0}
+  footer{margin-top:70px;border-top:1px solid var(--line);padding-top:18px;font-size:12px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="4" y="14" width="34" height="26" rx="9" fill="#FF6B57"/>
+        <path d="M12 40 L8 50 L22 40 Z" fill="#FF6B57"/>
+        <rect x="26" y="24" width="34" height="26" rx="9" fill="#1B1B3A" opacity=".92"/>
+        <path d="M52 50 L56 58 L42 50 Z" fill="#1B1B3A" opacity=".92"/>
+        <path d="M26 27 Q32 20 38 27" stroke="#F4F1EA" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </svg>
+      Vozia
+    </div>
+    <nav><a href="#comment">Comment ça marche</a></nav>
+  </header>
+
+  <h1>Parle ta langue.<br>L'autre comprend <em>la sienne</em>.</h1>
+  <p class="lede">Vozia est la messagerie où chacun écrit et parle dans sa langue. Le message arrive traduit, en texte et en voix, sans changer d'application.</p>
+
+  <a class="cta" href="demo.html">Essayer maintenant — gratuit</a>
+  <div class="hint">Aucun compte, aucune inscription, aucune carte. Tu ouvres, tu essaies.</div>
+
+  <section id="comment">
+    <h2>Comment ça marche</h2>
+    <div class="steps">
+      <div class="step"><div class="num">01</div><h3>Tu écris ou tu parles</h3><p>Dans ta langue, comme d'habitude. Aucun clavier à changer, aucun réglage.</p></div>
+      <div class="step"><div class="num">02</div><h3>L'autre reçoit sa langue</h3><p>Texte traduit, et note vocale rendue dans sa langue, avec le timbre de ta voix.</p></div>
+      <div class="step"><div class="num">03</div><h3>Personne ne s'adapte</h3><p>Une mère à Raiatea, un fils à Dubaï. Chacun reste chez lui, la conversation continue.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Pour qui</h2>
+    <p class="quote">Les familles séparées par une frontière, les voyageurs, et les services qui reçoivent des gens qui ne parlent pas leur langue.</p>
+  </section>
+
+  <footer>
+    Vozia — version de démonstration, accès libre. La traduction est simulée pour l'instant.
+  </footer>
+
+</div>
+</body>
+</html>
