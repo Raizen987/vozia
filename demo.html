@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vozia — démo</title>
+<style>
+  :root{--cream:#F4F1EA;--ink:#15151C;--coral:#FF6B57;--soft:#E7E2D8;--mut:#7C7A74;--green:#2E7D5B;}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;display:flex;justify-content:center;min-height:100vh}
+  .phone{width:100%;max-width:430px;min-height:100vh;background:#fff;display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,.08)}
+  header{padding:16px 18px 12px;border-bottom:1px solid #ECE7DD;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:2}
+  .brand{font-weight:800;font-size:22px;letter-spacing:-.5px}
+  .brand span{color:var(--coral)}
+  .who{font-size:12px;color:var(--mut);text-align:right;line-height:1.3}
+  .switch{display:flex;gap:6px;padding:10px 18px;border-bottom:1px solid #ECE7DD;background:#FCFAF6}
+  .switch button{flex:1;border:1px solid var(--soft);background:#fff;border-radius:999px;padding:8px 10px;font-size:12.5px;font-weight:600;color:var(--mut)}
+  .switch button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .chat{flex:1;padding:16px 16px 8px;display:flex;flex-direction:column;gap:9px;overflow-y:auto}
+  .row{display:flex}
+  .row.me{justify-content:flex-end}
+  .b{max-width:80%;padding:10px 13px;border-radius:18px;font-size:14.5px;line-height:1.35}
+  .them .b{background:var(--soft);border-bottom-left-radius:6px}
+  .me .b{background:var(--coral);color:#12100F;border-bottom-right-radius:6px}
+  .tag{font-size:10.5px;color:var(--mut);margin:0 0 3px 4px}
+  .voice{display:flex;align-items:center;gap:9px;max-width:80%;background:var(--soft);border-radius:18px;border-bottom-left-radius:6px;padding:10px 13px}
+  .play{width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:12px;flex:0 0 auto}
+  .bars{display:flex;align-items:flex-end;gap:3px;height:22px}
+  .bars i{width:3px;background:var(--green);border-radius:2px;animation:w 1.2s ease-in-out infinite}
+  .bars i:nth-child(1){height:7px;animation-delay:0s}.bars i:nth-child(2){height:14px;animation-delay:.1s}
+  .bars i:nth-child(3){height:20px;animation-delay:.2s}.bars i:nth-child(4){height:11px;animation-delay:.3s}
+  .bars i:nth-child(5){height:17px;animation-delay:.4s}.bars i:nth-child(6){height:8px;animation-delay:.5s}
+  .bars i:nth-child(7){height:13px;animation-delay:.6s}
+  @keyframes w{0%,100%{transform:scaleY(.6)}50%{transform:scaleY(1.15)}}
+  .vmeta{font-size:11px;color:var(--mut);margin-top:3px}
+  .pill{align-self:center;font-size:11px;color:var(--mut);background:#FCFAF6;border:1px solid #ECE7DD;border-radius:999px;padding:5px 12px;margin:6px 0}
+  footer{padding:10px 14px calc(14px + env(safe-area-inset-bottom));border-top:1px solid #ECE7DD;background:#FCFAF6}
+  .inputbar{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--soft);border-radius:999px;padding:6px 6px 6px 14px}
+  input{flex:1;border:0;outline:0;font-size:15px;background:transparent;color:var(--ink)}
+  .send{width:36px;height:36px;border-radius:50%;border:0;background:var(--coral);color:#12100F;font-size:16px;font-weight:700}
+  .note{font-size:10.5px;color:var(--mut);text-align:center;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="phone">
+  <header>
+    <div class="brand">Vo<span>zia</span></div>
+    <div class="who" id="who">Amina · écrit en français<br>tu lis en français</div>
+  </header>
+
+  <div class="switch">
+    <button id="btnFr" class="on" onclick="setLang('fr')">Je suis Amina — FR</button>
+    <button id="btnEn" onclick="setLang('en')">Je suis Ana — EN</button>
+  </div>
+
+  <div class="chat" id="chat"></div>
+
+  <footer>
+    <div class="inputbar">
+      <input id="msg" placeholder="Écris un message…" onkeydown="if(event.key==='Enter')sendMsg()">
+      <button class="send" onclick="sendMsg()">↑</button>
+    </div>
+    <div class="note">Démo visuelle — la traduction est simulée.</div>
+  </footer>
+</div>
+
+<script>
+const conv = [
+  {from:"them", fr:"Salut maman, tu as reçu l'argent ?", en:"Hey mum, did you get the money?"},
+  {from:"me",   fr:"Oui mon fils, merci. Et toi, tu as mangé ?", en:"Yes my son, thank you. Have you eaten?"},
+  {from:"them", fr:"Oui. Je t'envoie une note vocale.", en:"Yes. I'm sending you a voice note."}
+];
+
+let lang = "fr";
+
+function bubble(text, from){
+  return `<div class="row ${from}"><div class="b">${text}</div></div>`;
+}
+
+function render(){
+  const c = document.getElementById("chat");
+  c.innerHTML = `<div class="pill">Traduction automatique · ${lang.toUpperCase()}</div>`;
+  conv.forEach(m => c.innerHTML += bubble(m[lang], m.from));
+  c.innerHTML += `
+    <div class="row them">
+      <div>
+        <div class="voice">
+          <div class="play">▶</div>
+          <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div style="font-size:12px;color:#555">0:09</div>
+        </div>
+        <div class="vmeta">${lang === "fr" ? "Note vocale traduite en français" : "Voice note translated into English"}</div>
+      </div>
+    </div>`;
+  document.getElementById("who").innerHTML = lang === "fr"
+    ? "Amina · écrit en français<br>tu lis en français"
+    : "Ana · writes in English<br>you read in English";
+  c.scrollTop = c.scrollHeight;
+}
+
+function setLang(l){
+  lang = l;
+  document.getElementById("btnFr").classList.toggle("on", l==="fr");
+  document.getElementById("btnEn").classList.toggle("on", l==="en");
+  render();
+}
+
+const dict = {
+  "bonjour":"Hello","salut":"Hi","merci":"Thank you","oui":"Yes","non":"No",
+  "ça va":"How are you","ca va":"How are you","tu as reçu l'argent":"did you get the money",
+  "tu as mangé":"have you eaten","je t'aime":"I love you","à demain":"see you tomorrow",
+  "bonne nuit":"good night","comment vas-tu":"how are you"
+};
+
+function sendMsg(){
+  const inp = document.getElementById("msg");
+  const t = inp.value.trim();
+  if(!t) return;
+  const key = t.toLowerCase().replace(/[?.!]/g,"").trim();
+  const tr = dict[key] || (lang==="fr" ? "…" : "…");
+  conv.push({from:"me", fr:t, en:tr});
+  conv.push({from:"them", fr:"(réponse d'Ana)", en:"(Ana's reply)"});
+  inp.value = "";
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
